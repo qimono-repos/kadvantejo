@@ -4,3 +4,5 @@ __pycache__/
 result-sealed.json
 *-sealed.json
 .ipynb_checkpoints/
+lean/Submission.lean
+lean/.lake/
