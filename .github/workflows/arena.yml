@@ -22,3 +22,7 @@ jobs:
       - run: npm test
       - name: BOARD.md matches the entries
         run: npm run --silent board | diff - BOARD.md
+      - name: the round 1 board matches the results
+        run: npm run --silent round | diff - rounds/round-1/BOARD.md
+      - name: exact energies in Clojure still run
+        run: npm run --silent classical

@@ -4,7 +4,7 @@
   It compares an entry (energy, error bar, cost) with a reference (energy,
   uncertainty) and a tolerance, all in hartree.")
 
-(defn- abs* [x] (if (neg? x) (- x) x))
+(defn abs* [x] (if (neg? x) (- x) x))
 
 (defn gradable?
   "A ruler must be finer than what it measures: the reference has to be known

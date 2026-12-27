@@ -27,22 +27,19 @@ def annihilate(q, n):
     return SparsePauliOp.from_sparse_list([(string + "X", wires, 0.5), (string + "Y", wires, 0.5j)], n)
 
 
-def qubit_hamiltonian(path):
-    d = fd.read(path, verbose=False)
-    norb, h1 = d["NORB"], d["H1"]
-    h2 = ao2mo.restore(1, d["H2"], norb)  # chemists' notation (pq|rs)
+def integrals_to_qubits(h1, h2, core):
+    """Jordan-Wigner Hamiltonian from one- and two-electron integrals, (pq|rs) notation."""
+    norb = h1.shape[0]
     n = 2 * norb
     a = [annihilate(q, n) for q in range(n)]
     ad = [op.adjoint() for op in a]
-    h = SparsePauliOp("I" * n, d["ECORE"])
+    h = SparsePauliOp("I" * n, core)
     for p, q in itertools.product(range(norb), repeat=2):
         for s in (0, 1):
             if abs(h1[p, q]) > 1e-12:
                 h += h1[p, q] * (ad[2 * p + s] @ a[2 * q + s])
     h = h.simplify(1e-12)
-    pairs = {}
-    for x, y in itertools.combinations(range(n), 2):
-        pairs[x, y] = (a[y] @ a[x]).simplify()          # a_y a_x with x < y
+    pairs = {(x, y): (a[y] @ a[x]).simplify() for x, y in itertools.combinations(range(n), 2)}
     terms = []
     for (i, j), (k, l) in itertools.product(pairs, repeat=2):  # sum over i<j, k<l
         v = 0.0
@@ -52,7 +49,15 @@ def qubit_hamiltonian(path):
             v -= h2[i // 2, l // 2, j // 2, k // 2]
         if abs(v) > 1e-12:
             terms.append(v * (pairs[i, j].adjoint() @ pairs[k, l]))
-    return SparsePauliOp.sum([h] + terms).simplify(1e-12), a, ad, d["NELEC"], n
+    return SparsePauliOp.sum([h] + terms).simplify(1e-12)
+
+
+def qubit_hamiltonian(path):
+    d = fd.read(path, verbose=False)
+    norb = d["NORB"]
+    h = integrals_to_qubits(d["H1"], ao2mo.restore(1, d["H2"], norb), d["ECORE"])
+    a = [annihilate(q, 2 * norb) for q in range(2 * norb)]
+    return h, a, [op.adjoint() for op in a], d["NELEC"], 2 * norb
 
 
 def excitations(nelec, n):
@@ -137,4 +142,5 @@ def main():
                 team={"model": "claude-opus-5-6", "harness": "engines/quantum.py"})
 
 
-main()
+if __name__ == "__main__":
+    main()
