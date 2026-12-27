@@ -1,0 +1,26 @@
+{
+  "task": "t0-h4-chain",
+  "entry": "vqe-uccsd-2layers",
+  "energy": -1.9244306381365202,
+  "error_bar": 3.799065585131038e-07,
+  "upper_bound": true,
+  "method": "VQE, UCCSD ansatz, 2 layer(s), BFGS with exact gradients",
+  "error_bar_basis": "sqrt(<H^2> - <H>^2): some eigenvalue lies this close, not necessarily the lowest",
+  "kind": "quantum-simulated",
+  "cost": {
+    "core_seconds": 2.5532,
+    "qubits": 8,
+    "cx_gates": 452,
+    "depth": 915,
+    "parameters": 52,
+    "nonzero_parameters": 28,
+    "energy_evaluations": 348,
+    "pauli_terms": 185,
+    "shots": 0,
+    "shots_per_energy_on_a_device": 10691585
+  },
+  "team": {
+    "model": "claude-opus-5-6",
+    "harness": "engines/quantum.py"
+  }
+}

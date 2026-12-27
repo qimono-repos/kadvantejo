@@ -1,0 +1,14 @@
+{
+  "id": "t0-h4-chain",
+  "title": "Four hydrogen atoms in a stretched chain",
+  "ask": "Give the ground-state energy of this Hamiltonian, with an error bar you believe.",
+  "hamiltonian": "h4.fcidump",
+  "electrons": 4,
+  "spatial_orbitals": 4,
+  "two_sz": 0,
+  "unit": "hartree",
+  "tolerance": 0.0015936,
+  "tolerance_note": "1 kcal/mol, chemical accuracy",
+  "status": "plumbing: proves that the harness works, says nothing about nitrogenase",
+  "reference_public": true
+}

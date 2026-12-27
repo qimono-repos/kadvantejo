@@ -1,0 +1,17 @@
+{
+  "task": "t0-h4-chain",
+  "entry": "fci",
+  "energy": -1.9244306381367238,
+  "error_bar": 1e-07,
+  "upper_bound": true,
+  "method": "full CI",
+  "error_bar_basis": "solver convergence",
+  "kind": "classical",
+  "cost": {
+    "core_seconds": 0.0009
+  },
+  "team": {
+    "model": "none",
+    "harness": "engines/classical.py"
+  }
+}

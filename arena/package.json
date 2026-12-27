@@ -1,0 +1,11 @@
+{
+  "name": "kadvantejo-arena",
+  "private": true,
+  "scripts": {
+    "board": "nbb -cp src -m arena.main",
+    "test": "nbb -cp src test/grade_test.cljs"
+  },
+  "devDependencies": {
+    "nbb": "1.6.215"
+  }
+}
