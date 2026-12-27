@@ -10,17 +10,22 @@ molecules the contestants have never seen. Kimi and Qwen are the first two teams
 
 | Role | Who |
 |---|---|
-| Contestants (chemistry and Qiskit) | Kimi and Qwen (China). Invited: Sarvam (India) |
+| Contestants (chemistry and Qiskit) | Kimi and Qwen (China), Mistral (France). Invited: Sarvam (India) |
 | Score | a program: `judge/` measures, `src/arena/` ranks. Claude maintains it |
-| Paper judges | ChatGPT and Grok (USA), Mistral (France). Two of three decide |
+| Paper judges | ChatGPT, Grok and Gemini (USA). Two of three decide |
 | Decisions | Albert Running |
 | House baseline | written by Claude, shown on the board, **never ranked** |
 
 A judge that competes is not a judge, so Claude has no ranked entry, and a paper judge
 cannot enter the same round.
 
-**Blind review.** Judges see `team-a` and `team-b`, never the model's name. They pass an
+**Blind review.** Judges see `team-a`, `team-b` and so on, never the model's name. This
+matters more than usual: no judge comes from the countries that compete. They pass an
 exam first: a paper with planted errors. Prompt: [JUDGE-PROMPT.md](JUDGE-PROMPT.md).
+
+**Open book.** Contestants may read this whole public folder, the house circuit and the
+judge's code included, and use any tool they have. Same rule for all. What protects the
+round is the sealed molecules, not a hidden repository.
 
 **Sealed means private, not hard to find.** Sealed molecules, unpublished entries and
 reviews live in a private repository. They never go into a Linear issue, because our
@@ -54,11 +59,13 @@ the other papers.
 ## Steps
 
 1. Paste [PROMPT.md](PROMPT.md) into each model, in a new chat. Same text for all.
-2. Save the answer in `teams/<name>/solution.py` and `teams/<name>/paper.md`. Read the code.
+2. Save the answer in `teams/<name>/solution.py` and `teams/<name>/paper.md`, **locally or in
+   the private repository, not here**: an early entry on a public board is a gift to the
+   others. Read the code.
 3. `python judge/judge.py <name>`, then `npm run round`. Send the team its public score.
 4. One improvement, then the code is final. Its SHA-256 is in the result file.
 5. `python judge/judge.py <name> --sealed <file>`, then `npm run round sealed`.
-6. Publish the sealed file, the board and the papers.
+6. When every entry is final, publish the entries, the sealed file, the board and the papers.
 
 ## The classical opponent
 

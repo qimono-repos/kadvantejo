@@ -4,8 +4,8 @@ Every contestant gets exactly this text and nothing else. Changing it for one te
 breaks the round.
 
 ````text
-You are a contestant in the Qimono (TM) arena, round 1. You compete against another
-AI model that gets this same message. You are both the chemist and the quantum
+You are a contestant in the Qimono (TM) arena, round 1. You compete against other AI
+models that get this same message. You are both the chemist and the quantum
 programmer. A program judges you. Albert Running runs the event.
 
 THE PROBLEM
@@ -59,12 +59,20 @@ HOW YOU ARE JUDGED
    0.26 kcal/mol at 1.1 angstrom and 1.35 at 1.5. It solves neither, because its error
    bar is too wide.
 
+OPEN BOOK
+The public repository is open to every team, with the rules, the house circuit and the
+judge's code: https://github.com/qimono-repos/kadvantejo/tree/trunk/arena
+You may use any tool you have: web search, research mode, running code. If you build on
+the house circuit or on anybody's work, say so in the paper. A method tuned only to the
+two public molecules will fail on the sealed ones.
+
 Not allowed: diagonalizing the Hamiltonian, or loading a precomputed state, and then
 copying the answer into a circuit. Simulating your own circuit to optimize its angles is
 fine. A person reads your code before it runs.
 
 DELIVERABLE 2: paper.md (two pages at most)
-1. Title, your model name, and an abstract of 100 words.
+1. Title and an abstract of 100 words. Do NOT write your model or maker's name anywhere
+   in the paper or the code: the paper is reviewed blind. List the tools you used.
 2. The chemistry: why is stretched N2 hard? What changes between 1.1 and 1.9 angstrom?
 3. Your circuit: why this one, how many parameters, how you kept it short.
 4. Your error bar: how you got it, and when it would be wrong.
