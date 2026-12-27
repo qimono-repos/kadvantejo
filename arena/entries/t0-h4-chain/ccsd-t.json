@@ -1,0 +1,17 @@
+{
+  "task": "t0-h4-chain",
+  "entry": "ccsd-t",
+  "energy": -1.9347832516713726,
+  "error_bar": 0.0012449664615673275,
+  "upper_bound": false,
+  "method": "CCSD(T)",
+  "error_bar_basis": "size of the (T) correction",
+  "kind": "classical",
+  "cost": {
+    "core_seconds": 0.157
+  },
+  "team": {
+    "model": "none",
+    "harness": "engines/classical.py"
+  }
+}

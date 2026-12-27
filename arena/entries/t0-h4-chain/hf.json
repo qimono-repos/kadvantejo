@@ -1,0 +1,17 @@
+{
+  "task": "t0-h4-chain",
+  "entry": "hf",
+  "energy": -1.6668671614438175,
+  "error_bar": 0.1305786720065178,
+  "upper_bound": true,
+  "method": "restricted Hartree-Fock",
+  "error_bar_basis": "size of the MP2 correction",
+  "kind": "classical",
+  "cost": {
+    "core_seconds": 0.1292
+  },
+  "team": {
+    "model": "none",
+    "harness": "engines/classical.py"
+  }
+}

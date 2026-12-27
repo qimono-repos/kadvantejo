@@ -8,6 +8,10 @@ Read this first, then open only what you need.
 - [AGENTS.md](../AGENTS.md): rules for this monorepo.
 - [Linear initiative](https://linear.app/qimono-workspace/initiative/kad-vantejo-e63b2e82d7ad)
 
+## Arena
+
+- [The arena, round 0](../arena/README.md): graded quantum-chemistry tasks for teams of agents, on the way to FeMoco (QIM-55).
+
 ## Members
 
 - [QU](../qu/wiki/index.md)
