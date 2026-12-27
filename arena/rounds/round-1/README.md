@@ -1,7 +1,7 @@
 # Round 1: pull N2 apart
 
 Contestants write a quantum algorithm **and** a short paper. Our judge runs the code on
-molecules the contestants have never seen. Kimi and Qwen are the first two teams.
+molecules the contestants have never seen. Kimi, Qwen and Mistral are the first teams.
 
 > This is a small model of the molecule that nitrogenase breaks, not of the enzyme or
 > of FeMoco. Everything runs on simulators. No quantum advantage is claimed.
