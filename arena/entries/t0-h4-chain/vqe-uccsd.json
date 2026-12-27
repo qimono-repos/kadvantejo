@@ -8,7 +8,7 @@
   "error_bar_basis": "sqrt(<H^2> - <H>^2): some eigenvalue lies this close, not necessarily the lowest",
   "kind": "quantum-simulated",
   "cost": {
-    "core_seconds": 1.4311,
+    "core_seconds": 1.5859,
     "qubits": 8,
     "cx_gates": 390,
     "depth": 794,

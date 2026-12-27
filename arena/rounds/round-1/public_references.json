@@ -1,0 +1,16 @@
+[
+  {
+    "name": "public-1",
+    "bond_angstrom": 1.1,
+    "energy": -107.623101772,
+    "uncertainty": 1e-08,
+    "hf": -107.496500512
+  },
+  {
+    "name": "public-2",
+    "bond_angstrom": 1.5,
+    "energy": -107.551035031,
+    "uncertainty": 1e-08,
+    "hf": -107.272448501
+  }
+]
