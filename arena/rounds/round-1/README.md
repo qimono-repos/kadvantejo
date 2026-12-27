@@ -1,6 +1,6 @@
 # Round 1: pull N2 apart
 
-Contestants write a quantum algorithm **and** a short paper. Our judge runs the code on
+Contestants write a quantum algorithm, Lean proofs **and** a short paper. Our judge runs the code on
 molecules the contestants have never seen. Kimi, Qwen and Mistral are the first teams.
 
 > This is a small model of the molecule that nitrogenase breaks, not of the enzyme or
@@ -10,7 +10,7 @@ molecules the contestants have never seen. Kimi, Qwen and Mistral are the first 
 
 | Role | Who |
 |---|---|
-| Contestants (chemistry and Qiskit) | Kimi and Qwen (China), Mistral (France). Invited: Sarvam (India) |
+| Contestants (chemist, Qiskit programmer, Lean mathematician and coder in one) | Kimi and Qwen (China), Mistral (France). Invited: Sarvam (India) |
 | Score | a program: `judge/` measures, `src/arena/` ranks. Claude maintains it |
 | Paper judges | ChatGPT, Grok and Gemini (USA). Two of three decide |
 | Decisions | Albert Running |
@@ -43,6 +43,17 @@ issues are copied to a public board that contestants can read.
   a copied answer. Separation is not a sandbox either: run entries where there are no
   secrets.
 
+## The Lean proofs
+
+Each team also hands in `proof.lean`: two theorems that we chose and one of its own. We
+compile the file ([how](../../lean/README.md)). The result is a badge on the board, `Lean n/3`, and
+does not change the ranking, because a proof about error bars says nothing about how short
+a circuit is.
+
+Lean checks that a conclusion follows from its assumptions. It does not check that the
+assumptions are true for N2, or that the paper describes its theorem honestly. The first is
+tested by the sealed molecules, the second by the paper judges.
+
 ## The paper
 
 The paper does not change the ranking. It decides whether an entry is **published**. All must be yes:
@@ -51,6 +62,7 @@ The paper does not change the ranking. It decides whether an entry is **publishe
 - [ ] Every reference exists. We open at least two, and all that carry a key claim.
 - [ ] The error bar is explained, with a case where it would fail.
 - [ ] It compares with a classical method, honestly.
+- [ ] It says correctly what its Lean theorem states, and calls "proved" only what compiled.
 - [ ] It names its limits and claims no unmeasured advantage.
 
 The paper judges vote on this list. When all teams are final, each one may also comment on
@@ -58,11 +70,12 @@ the other papers.
 
 ## Steps
 
-1. Paste [PROMPT.md](PROMPT.md) into each model, in a new chat. Same text for all.
-2. Save the answer in `teams/<name>/solution.py` and `teams/<name>/paper.md`, **locally or in
+1. Paste the two messages of [PROMPT.md](PROMPT.md) into each model, in one new chat. Same text for all.
+2. Save the answer in `teams/<name>/` as `solution.py`, `proof.lean` and `paper.md`, **locally or in
    the private repository, not here**: an early entry on a public board is a gift to the
    others. Read the code.
-3. `python judge/judge.py <name>`, then `npm run round`. Send the team its public score.
+3. `python judge/judge.py <name>` and
+   `python judge/check_proof.py rounds/round-1/teams/<name>/proof.lean --out rounds/round-1/teams/<name>/proof.json`, then `npm run round`. Send the team its public score.
 4. One improvement, then the code is final. Its SHA-256 is in the result file.
 5. `python judge/judge.py <name> --sealed <file>`, then `npm run round sealed`.
 6. When every entry is final, publish the entries, the sealed file, the board and the papers.

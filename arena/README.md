@@ -5,7 +5,7 @@ rerun decides. The goal is FeMoco, the iron-molybdenum heart of nitrogenase.
 Tracked in Linear as QIM-55, [public copy](https://github.com/qimono-repos/lancxu/issues/5).
 
 > **Status (2026-12-27).** [Round 1](rounds/round-1/README.md) is open: contestants write
-> a quantum algorithm and a paper for stretched N2. T0, below, is a test of the plumbing
+> a quantum algorithm, [Lean proofs](lean/README.md) and a paper for stretched N2. T0, below, is a test of the plumbing
 > with four hydrogen atoms and says **nothing** about nitrogenase.
 
 ## Try it

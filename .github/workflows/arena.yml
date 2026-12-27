@@ -26,3 +26,25 @@ jobs:
         run: npm run --silent round | diff - rounds/round-1/BOARD.md
       - name: exact energies in Clojure still run
         run: npm run --silent classical
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: arena/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            arena/lean/.lake
+          key: lean-${{ hashFiles('arena/lean/lean-toolchain', 'arena/lean/lakefile.toml') }}
+      - name: install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - name: the challenge compiles
+        run: lake build Challenge
+      - name: the judge accepts no unproved theorem
+        run: python3 ../judge/check_proof.py Challenge.lean | tee /tmp/out.json; python3 -c "import json; assert json.load(open('/tmp/out.json'))['proved'] == []"
