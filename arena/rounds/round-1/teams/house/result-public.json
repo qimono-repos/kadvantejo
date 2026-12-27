@@ -1,0 +1,30 @@
+{
+  "team": "house",
+  "stage": "public",
+  "solution_sha256": "6ce6adaa8a07b94bfc113987e5056e264c9ece005cb8b6ac4b7c3df8e28d011b",
+  "house": true,
+  "results": [
+    {
+      "instance": "public-1",
+      "reference": -107.623101772,
+      "uncertainty": 1e-08,
+      "energy": -107.62268481432814,
+      "electrons": 6.0,
+      "cx": 966,
+      "depth": 1773,
+      "error_bar": 0.035439963332610964,
+      "core_seconds": 1.09
+    },
+    {
+      "instance": "public-2",
+      "reference": -107.551035031,
+      "uncertainty": 1e-08,
+      "energy": -107.54888590335965,
+      "electrons": 6.0,
+      "cx": 966,
+      "depth": 1773,
+      "error_bar": 0.06723598835872874,
+      "core_seconds": 1.15
+    }
+  ]
+}

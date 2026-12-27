@@ -11,6 +11,7 @@ Read this first, then open only what you need.
 ## Arena
 
 - [The arena, round 0](../arena/README.md): graded quantum-chemistry tasks for teams of agents, on the way to FeMoco (QIM-55).
+- [Round 1](../arena/rounds/round-1/README.md): Kimi against Qwen on stretched N2, with sealed molecules.
 
 ## Members
 
