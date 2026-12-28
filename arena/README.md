@@ -8,6 +8,9 @@ Tracked in Linear as QIM-55, [public copy](https://github.com/qimono-repos/lancx
 > a quantum algorithm, [Lean proofs](lean/README.md) and a paper for stretched N2. T0, below, is a test of the plumbing
 > with four hydrogen atoms and says **nothing** about nitrogenase.
 
+> **[SPRINT 1](rounds/sprint-1/README.md)** is the light version: a team sends at most 20 moves, and
+> our program builds the circuit and scores it in seconds.
+
 ## Try it
 
 ```bash
@@ -15,6 +18,7 @@ npm install
 npm test                  # the referee's own tests
 npm run board             # grade every entry of T0
 npm run round             # the round 1 board, public molecules
+npm run sprint            # the SPRINT board
 npm run classical         # exact energies in pure Clojure
 ```
 

@@ -24,8 +24,22 @@ jobs:
         run: npm run --silent board | diff - BOARD.md
       - name: the round 1 board matches the results
         run: npm run --silent round | diff - rounds/round-1/BOARD.md
+      - name: the SPRINT board matches the results
+        run: npm run --silent sprint | diff - rounds/sprint-1/BOARD.md
       - name: exact energies in Clojure still run
         run: npm run --silent classical
+  sprint-judge:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: arena
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r engines/requirements.txt
+      - run: python test/sprint_judge_test.py
   lean:
     runs-on: ubuntu-latest
     defaults:

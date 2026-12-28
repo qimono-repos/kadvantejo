@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "board": "nbb -cp src -m arena.main",
-    "test": "nbb -cp src test/grade_test.cljs && nbb -cp src test/round_test.cljs",
+    "test": "nbb -cp src test/grade_test.cljs && nbb -cp src test/round_test.cljs && nbb -cp src test/sprint_test.cljs",
     "round": "nbb -cp src -m arena.round",
-    "classical": "nbb -cp src -m arena.classical"
+    "classical": "nbb -cp src -m arena.classical",
+    "sprint": "nbb -cp src -m arena.sprint"
   },
   "devDependencies": {
     "nbb": "1.6.215"
