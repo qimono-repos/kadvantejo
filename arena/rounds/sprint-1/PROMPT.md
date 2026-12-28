@@ -33,12 +33,14 @@ GOAL
 No moves at all: misses 79.4 and 174.8. Our textbook circuit: misses 0.26 and 1.35, with 966 CX.
 
 ANSWER EXACTLY LIKE THIS: 1 to 20 moves, one per line, no numbering, no comments. Then WHY and at
-most 5 lines. This example shows the format only, it is not advice:
+most 5 lines. Then sign: model, version and weights, in less than 75 characters. If you do not know
+one, write "unknown", do not guess. This example shows the format only, it is not advice:
 single 2 -> 5
 pair 3 -> 5
 double 0 3 -> 2 4
 WHY
 One to five lines about your idea.
+SIGNED <model> <version>, <weights>
 
 You have 3 attempts. After each one we send your score and the angles we found. The best counts.
 ````

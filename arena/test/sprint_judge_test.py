@@ -50,12 +50,14 @@ x, done = s.find_angles(h, rot, seconds=0.02)
 assert not done and s.energy_and_slopes(x, h, rot)[0] <= ref["hf"] + 1e-9
 
 # Bad lines are named, good ones are not.
-good = "```\npair 0 -> 5\nSINGLE 2 \u2192 5\ndouble 0 3->2 4\n```\nWHY\none\ntwo\n"
+good = "```\npair 0 -> 5\nSINGLE 2 \u2192 5\ndouble 0 3->2 4\n```\nWHY\none\ntwo\nSIGNED: Qwen test, weights unknown\n"
 assert [s.show(m) for m in s.read_entry(good)[0]] == ["pair 0 -> 5", "single 2 -> 5", "double 0 3 -> 2 4"]
-assert s.read_entry(good)[1] == []
+assert s.read_entry(good)[1:] == ([], "Qwen test, weights unknown")
+assert len(s.read_entry(good.replace("test", "x" * 60))[1]) == 1  # signature too long
 for bad in ("pair 0 5", "pair 0 -> 6", "pair 0 -> 0", "single 1 2 -> 3 4", "double 1 1 -> 3 3", "triple 1 -> 2",
             "1. pair 0 -> 5", "pair 0 -> 5 # best", "pair -> 5", "double 0 1 -> 0 5"):
-    assert len(s.read_entry(bad + "\nWHY\nx")[1]) == 1, bad
-assert len(s.read_entry("pair 0 -> 5\n" * 21 + "WHY\nx")[1]) == 1
-assert len(s.read_entry("pair 0 -> 5")[1]) == 1
+    assert len(s.read_entry(bad + "\nWHY\nx\nSIGNED me")[1]) == 1, bad
+assert len(s.read_entry("pair 0 -> 5\n" * 21 + "WHY\nx\nSIGNED me")[1]) == 1
+assert len(s.read_entry("pair 0 -> 5\nSIGNED me")[1]) == 1  # no WHY
+assert len(s.read_entry("pair 0 -> 5\nWHY\nx")[1]) == 1  # not signed
 print("sprint judge: all tests pass")

@@ -66,6 +66,22 @@ See [BOARD.md](BOARD.md).
 - The quantum entries are **simulated** on a classical computer, with no noise
   and no shots. Full CI is far cheaper here. No quantum advantage is claimed.
 
+## Contestants sign their work
+
+In every round after round 1, which is frozen. A model writes "unknown" for what it does not know about itself.
+What a model says about itself can be wrong, so `team.json` holds the name we saw in the app.
+
+- **Text:** the last line is `SIGNED <model> <version>, <weights>`, shorter than 75 characters.
+- **Code:** every snippet or function longer than 5 lines starts with these two lines, in the comment style of
+  its language (`//`, `#`, `;;`, `--`):
+
+```text
+// code made by Alibaba Qwen <version> <model>, <weights>.
+// this code is part of a LGPLv3 program at Qimono (TM)
+```
+
+Papers that are judged blind stay unsigned until the votes are in.
+
 ## Add a task
 
 A folder in `tasks/` with three files:

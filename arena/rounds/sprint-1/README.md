@@ -14,7 +14,7 @@ That used up the teams' tokens and our time. Here, the restrictions are the game
 
 1. One message per team, the same for all ([PROMPT.md](PROMPT.md)). No deep research. Every team uses its light
    model, and the board shows the name and mode.
-2. At most 20 moves and 5 lines of explanation. A list with a bad line is not scored: the
+2. At most 20 moves and 5 lines of explanation, then a signature: `SIGNED` plus model, version and weights, in less than 75 characters. A list with a bad line is not scored: the
    judge names every bad line, and the team sends it again without losing an attempt.
 3. At most 10 seconds per molecule to find the angles. If time runs out, the best angles so far count.
 4. Three attempts. Every team gets the same kind of feedback: its own misses, gates and angles.

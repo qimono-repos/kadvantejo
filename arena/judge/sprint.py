@@ -32,7 +32,7 @@ from scipy.optimize import minimize
 
 SPRINT = pathlib.Path(__file__).resolve().parent.parent / "rounds" / "sprint-1"
 KCAL, TOLERANCE = 627.5095, 1.0
-MAX_MOVES, SECONDS, KICKS, SEED = 20, 10.0, 24, 7
+MAX_MOVES, MAX_SIGNATURE, SECONDS, KICKS, SEED = 20, 75, 10.0, 24, 7
 N_ORB, N_QUBITS = 6, 12
 STATES = np.array(sorted(
     sum(1 << 2 * p for p in up) + sum(2 << 2 * p for p in down)
@@ -68,13 +68,16 @@ def read_move(line):
 
 
 def read_entry(text):
-    """Moves, one per line, then a line WHY and at most 5 lines. Returns (moves, errors)."""
-    moves, errors, why = [], [], None
+    """Moves, one per line; a line WHY and at most 5 lines; a line SIGNED. Returns (moves, errors, signature)."""
+    moves, errors, why, signed = [], [], None, None
     for n, line in enumerate(text.splitlines(), 1):
         line = line.strip().replace("\u2192", "->")
         if line.startswith("```"):                   # chat apps wrap answers in code fences
             continue
-        if why is not None:
+        sign = re.fullmatch(r"signed\b:?\s*(.*)", line, re.I)
+        if sign:
+            signed = sign[1].strip()
+        elif why is not None:
             why += bool(line)
         elif re.fullmatch(r"why:?", line, re.I):
             why = 0
@@ -91,7 +94,11 @@ def read_entry(text):
         errors.append("the line WHY is missing after the moves")
     elif why > 5:
         errors.append(f"{why} lines after WHY, the limit is 5")
-    return moves, errors
+    if not signed:
+        errors.append("the last line is missing: SIGNED your model, version and weights")
+    elif len(signed) >= MAX_SIGNATURE:
+        errors.append(f"the signature has {len(signed)} characters, it must be shorter than {MAX_SIGNATURE}")
+    return moves, errors, signed
 
 
 def show(move):
@@ -254,7 +261,7 @@ def main():
     ap.add_argument("--export", type=pathlib.Path, help="folder for the circuits, as OpenQASM 3")
     a = ap.parse_args()
     text = a.entry.read_text()
-    moves, errors = read_entry(text)
+    moves, errors, signed = read_entry(text)
     if errors:
         print("NOT SCORED. Fix these lines and send the whole list again:\n" + "\n".join(f"- {e}" for e in errors))
         sys.exit(1)
@@ -275,7 +282,7 @@ def main():
             a.export.mkdir(parents=True, exist_ok=True)
             (a.export / f"{inst['name']}.qasm").write_text(qasm3.dumps(qc))
     stage = "sealed" if a.sealed else "public"
-    result = {"attempt": a.entry.stem, "stage": stage, "moves": len(moves),
+    result = {"attempt": a.entry.stem, "stage": stage, "moves": len(moves), "signed": signed,
               "entry_sha256": hashlib.sha256(text.encode()).hexdigest(), "results": rows}
     out = a.entry.with_name(a.entry.stem + ("-sealed.json" if a.sealed else ".json"))  # *-sealed.json is git-ignored
     out.write_text(json.dumps(result, indent=2) + "\n")
