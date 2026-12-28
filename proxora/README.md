@@ -37,6 +37,13 @@ engine to AI clients as Model Context Protocol tools: `predict_next` (`lr` or
 `backtest`. It reaches the Python engine through `python -m proxora.bridge`
 (one JSON object per line), so the mathematics lives in one place.
 
+## Quantum-ready status: not yet
+
+No PROXORA release has been signed yet, so there is no `QUANTUM-READY.md`. That
+file cannot be written by hand: `packaging/write-quantum-ready.sh` creates it only
+for a release that passes its ML-DSA signature check. If the file is here, the
+check passed. If it is not, it did not.
+
 ## Layout
 
 ```
