@@ -4,6 +4,7 @@
 #   packaging/verify-release.sh dist/proxora_0.1.0-1_amd64.deb release-public.pem
 #
 # Checks, in order:
+#   0. the public key is ML-DSA (never a classical fallback, FUNDAMENTO P3);
 #   1. the ML-DSA-65 signature over the SHA-256 manifest;
 #   2. the artifact's actual SHA-256 against that signed manifest.
 # Exits non-zero on a missing file, a bad signature, or a modified artifact.
@@ -23,10 +24,19 @@ SIGNATURE=$CHECKSUM.sig
 [[ -f "$SIGNATURE" ]] || { echo "missing signature: $SIGNATURE" >&2; exit 1; }
 [[ -f "$PUBKEY" ]] || { echo "no such public key: $PUBKEY" >&2; exit 1; }
 
-if [[ -f "$ARTIFACT.sig.json" ]]; then
-  ALGORITHM=$(sed -n 's/.*"algorithm": *"\([^"]*\)".*/\1/p' "$ARTIFACT.sig.json")
-  echo "algorithm: ${ALGORITHM:-unknown}"
+# Read the algorithm from the key itself. The .sig.json file is not signed, so
+# what it says proves nothing: a classical RSA signature with a file that says
+# "ML-DSA-65" used to pass here.
+if ! KEYTEXT=$(openssl pkey -pubin -in "$PUBKEY" -noout -text 2>/dev/null); then
+  echo "FAIL: cannot read $PUBKEY (ML-DSA needs OpenSSL 3.5 or later)" >&2
+  exit 1
 fi
+ALGORITHM=$(sed -n '1s/ Public-Key:.*//p' <<<"$KEYTEXT")
+case "$ALGORITHM" in
+  ML-DSA-65|ML-DSA-87) echo "algorithm: $ALGORITHM" ;;
+  *) echo "FAIL: the key is not post-quantum (${ALGORITHM:-unknown}); ML-DSA-65 or ML-DSA-87 is required" >&2
+     exit 1 ;;
+esac
 
 if ! openssl dgst -verify "$PUBKEY" -signature "$SIGNATURE" "$CHECKSUM" >/dev/null 2>&1; then
   echo "FAIL: ML-DSA signature over $(basename "$CHECKSUM") did not verify" >&2

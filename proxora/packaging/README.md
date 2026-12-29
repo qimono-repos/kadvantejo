@@ -76,6 +76,13 @@ artifact's actual SHA-256 against the signed digest. Replacing the artifact
 therefore fails verification, and so does editing the manifest. (SHA-256 is not
 known to be practically broken by quantum computers at these parameters.)
 
+The verifier reads the algorithm from the public key, not from `.sig.json`, and
+refuses anything that is not ML-DSA-65 or ML-DSA-87.
+
+To publish the result, `packaging/write-quantum-ready.sh <artifact> <public-key.pem>`
+runs the same check and writes `QUANTUM-READY.md` only if it passes. Tests:
+`packaging/test-release-signing.sh`.
+
 **Trust model:** this proves the artifact was signed by the holder of the
 private key. It does not establish that the public key is authentic. Publish
 the public key through an independent, trusted channel and pin its fingerprint.
